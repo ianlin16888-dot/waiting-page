@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>台鐵訂票系統</title>
+
+<style>
+body {
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f4f6f9;
+  text-align: center;
+}
+
+.header {
+  background: #003366;
+  color: white;
+  padding: 15px;
+  font-size: 20px;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+h1 {
+  color: #003366;
+}
+
+#timer {
+  font-size: 48px;
+  color: #ff6600;
+  margin: 20px 0;
+}
+
+.progress-bar {
+  width: 320px;
+  height: 20px;
+  background: #ddd;
+  margin: 20px auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #007bff;
+  transition: width 1s linear;
+}
+
+.msg {
+  margin-top: 20px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.tip {
+  margin-top: 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  🚆 台鐵網路訂票系統
+</div>
+
+<div class="container">
+  <h1>系統忙碌中，請稍候</h1>
+
+  <div id="timer">60</div>
+  <p>預估等待時間（秒）</p>
+
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="msg">
+    目前訂票人數眾多，系統正在為您排隊中。<br>
+    <b>請放心，若您已完成付款，訂單將自動保留。</b>
+  </div>
+
+  <div class="tip">
+    建議您不要重新整理頁面，以免重新排隊 🙏
+  </div>
+</div>
+
+<script>
+let totalTime = Math.floor(Math.random() * 40) + 40; // 40~80秒
+let timeLeft = totalTime;
+
+const timerEl = document.getElementById("timer");
+const progressEl = document.getElementById("progress");
+
+timerEl.textContent = timeLeft;
+
+const interval = setInterval(() => {
+  timeLeft--;
+  timerEl.textContent = timeLeft;
+
+  let percent = ((totalTime - timeLeft) / totalTime) * 100;
+  progressEl.style.width = percent + "%";
+
+  if (timeLeft <= 0) {
+    clearInterval(interval);
+    timerEl.textContent = "即將進入系統...";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
